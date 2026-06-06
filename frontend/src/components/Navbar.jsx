@@ -50,9 +50,17 @@ function Navbar() {
             )}
 
             {role === "staff" && (
-              <NavLink to="/staff" className={getNavLinkClassName}>
-                Dashboard
-              </NavLink>
+              <>
+                <NavLink to="/staff" end className={getNavLinkClassName}>
+                  Dashboard
+                </NavLink>
+                <NavLink to="/staff/bookings" className={getNavLinkClassName}>
+                  Bookings
+                </NavLink>
+                <NavLink to="/staff/orders" className={getNavLinkClassName}>
+                  Orders
+                </NavLink>
+              </>
             )}
           </div>
         </div>

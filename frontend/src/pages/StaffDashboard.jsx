@@ -2,8 +2,6 @@ import { useCallback, useContext, useEffect, useState } from "react";
 
 import { apiRequest, getErrorMessage } from "../api/api";
 import AddProductForm from "../components/AddProductForm";
-import StaffBookingCard from "../components/StaffBookingCard";
-import StaffOrderCard from "../components/StaffOrderCard";
 import StaffProductCard from "../components/StaffProductCard";
 import { AuthContext } from "../context/auth-context";
 
@@ -163,57 +161,6 @@ function StaffDashboard() {
         </div>
       )}
 
-      <section className="dashboard-section surface-card">
-        <div className="panel-heading">
-          <p className="panel-kicker">Service queue</p>
-          <h3>Manage Bookings</h3>
-          <p>Confirm, progress, or complete repair requests from the same panel.</p>
-        </div>
-
-        {bookings.length === 0 ? (
-          <div className="empty-panel subtle">
-            <h2>No bookings yet.</h2>
-            <p>Incoming workshop requests will appear here.</p>
-          </div>
-        ) : (
-          <div className="dashboard-stack">
-            {bookings.map((booking) => (
-              <StaffBookingCard
-                key={booking.id}
-                booking={booking}
-                token={token}
-                onUpdated={fetchData}
-              />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="dashboard-section surface-card">
-        <div className="panel-heading">
-          <p className="panel-kicker">Fulfillment</p>
-          <h3>Manage Orders</h3>
-          <p>Move product orders from pending to delivered with item and status visibility.</p>
-        </div>
-
-        {orders.length === 0 ? (
-          <div className="empty-panel subtle">
-            <h2>No orders yet.</h2>
-            <p>Customer orders will populate here once checkout starts happening.</p>
-          </div>
-        ) : (
-          <div className="dashboard-stack">
-            {orders.map((order) => (
-              <StaffOrderCard
-                key={order.id}
-                order={order}
-                token={token}
-                onUpdated={fetchData}
-              />
-            ))}
-          </div>
-        )}
-      </section>
     </div>
   );
 }

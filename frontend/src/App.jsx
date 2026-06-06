@@ -8,7 +8,9 @@ import Login from "./pages/Login";
 import Orders from "./pages/Orders";
 import Products from "./pages/Products";
 import Register from "./pages/Register";
+import StaffBookings from "./pages/StaffBookings";
 import StaffDashboard from "./pages/StaffDashboard";
+import StaffOrders from "./pages/StaffOrders";
 
 function App() {
   return (
@@ -49,6 +51,22 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={["staff"]}>
                   <StaffDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/staff/orders"
+              element={
+                <ProtectedRoute allowedRoles={["staff"]}>
+                  <StaffOrders />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/staff/bookings"
+              element={
+                <ProtectedRoute allowedRoles={["staff"]}>
+                  <StaffBookings />
                 </ProtectedRoute>
               }
             />
